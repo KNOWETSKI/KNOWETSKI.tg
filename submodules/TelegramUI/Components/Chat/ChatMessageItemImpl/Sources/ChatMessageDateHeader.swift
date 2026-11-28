@@ -223,7 +223,7 @@ private final class ChatMessageDateSectionSeparatorNode: ASDisplayNode {
             self.backgroundNode.isHidden = true
             
             transition.updateFrame(node: backgroundContent, frame: self.backgroundNode.frame)
-            backgroundContent.cornerRadius = backgroundFrame.size.height / 2.0
+            backgroundContent.cornerRadius = 0.0
             
             /*if let (rect, containerSize) = self.absolutePosition {
                 var backgroundFrame = backgroundContent.frame
@@ -365,7 +365,7 @@ private final class ChatMessageDateContentNode: ASDisplayNode {
         
         transition.updateFrame(node: self.stickBackgroundNode, frame: CGRect(origin: CGPoint(), size: backgroundFrame.size))
         transition.updateFrame(node: self.backgroundNode, frame: backgroundFrame)
-        self.backgroundNode.update(size: backgroundFrame.size, cornerRadius: backgroundFrame.size.height / 2.0, transition: transition)
+        self.backgroundNode.update(size: backgroundFrame.size, cornerRadius: 0.0, transition: transition)
         let labelFrame = CGRect(origin: CGPoint(x: backgroundFrame.origin.x + chatDateInset, y: backgroundFrame.origin.y + floorToScreenPixels((backgroundSize.height - labelSize.height) / 2.0)), size: labelSize)
         
         transition.updatePosition(node: self.labelNode, position: labelFrame.center)
@@ -376,7 +376,7 @@ private final class ChatMessageDateContentNode: ASDisplayNode {
             self.backgroundNode.isHidden = true
             
             transition.updateFrame(node: backgroundContent, frame: self.backgroundNode.frame)
-            backgroundContent.cornerRadius = backgroundFrame.size.height / 2.0
+            backgroundContent.cornerRadius = 0.0
             
             /*if let (rect, containerSize) = self.absolutePosition {
                 var backgroundFrame = backgroundContent.frame
@@ -579,7 +579,7 @@ private final class ChatMessagePeerContentNode: ASDisplayNode {
         
         transition.updateFrame(node: self.stickBackgroundNode, frame: CGRect(origin: CGPoint(), size: backgroundFrame.size))
         transition.updateFrame(node: self.backgroundNode, frame: backgroundFrame)
-        self.backgroundNode.update(size: backgroundFrame.size, cornerRadius: backgroundFrame.size.height / 2.0, transition: transition)
+        self.backgroundNode.update(size: backgroundFrame.size, cornerRadius: 0.0, transition: transition)
         let labelFrame = CGRect(origin: CGPoint(x: backgroundFrame.origin.x + avatarInset + avatarDiameter + avatarSpacing, y: backgroundFrame.origin.y + floorToScreenPixels((backgroundSize.height - labelSize.height) / 2.0)), size: labelSize)
         
         transition.updatePosition(node: self.labelNode, position: labelFrame.center)
@@ -597,7 +597,7 @@ private final class ChatMessagePeerContentNode: ASDisplayNode {
             self.backgroundNode.isHidden = true
             
             transition.updateFrame(node: backgroundContent, frame: self.backgroundNode.frame)
-            backgroundContent.cornerRadius = backgroundFrame.size.height / 2.0
+            backgroundContent.cornerRadius = 0.0
             
             /*if let (rect, containerSize) = self.absolutePosition {
                 var backgroundFrame = backgroundContent.frame

@@ -101,7 +101,7 @@ public func messageBubbleArguments(maxCornerRadius: CGFloat, minCornerRadius: CG
         topRightRadius = maxCornerRadius
         bottomLeftRadius = maxCornerRadius
         bottomRightRadius = maxCornerRadius
-        drawTail = true
+        drawTail = false
     case .both:
         topLeftRadius = maxCornerRadius
         topRightRadius = minCornerRadius
@@ -113,7 +113,7 @@ public func messageBubbleArguments(maxCornerRadius: CGFloat, minCornerRadius: CG
         topRightRadius = minCornerRadius
         bottomLeftRadius = maxCornerRadius
         bottomRightRadius = maxCornerRadius
-        drawTail = true
+        drawTail = false
     case .side:
         topLeftRadius = maxCornerRadius
         topRightRadius = maxCornerRadius
@@ -160,7 +160,7 @@ public func messageBubbleImage(maxCornerRadius: CGFloat, minCornerRadius: CGFloa
         topRightRadius = maxCornerRadius
         bottomLeftRadius = maxCornerRadius
         bottomRightRadius = maxCornerRadius
-        drawTail = true
+        drawTail = false
     case .both:
         topLeftRadius = maxCornerRadius
         topRightRadius = minCornerRadius
@@ -172,7 +172,7 @@ public func messageBubbleImage(maxCornerRadius: CGFloat, minCornerRadius: CGFloa
         topRightRadius = minCornerRadius
         bottomLeftRadius = maxCornerRadius
         bottomRightRadius = maxCornerRadius
-        drawTail = true
+        drawTail = false
     case .side:
         topLeftRadius = maxCornerRadius
         topRightRadius = maxCornerRadius

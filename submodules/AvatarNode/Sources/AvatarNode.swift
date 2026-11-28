@@ -338,8 +338,7 @@ public final class AvatarEditOverlayNode: ASDisplayNode {
         }
         
         context.beginPath()
-        context.addEllipse(in: CGRect(x: 0.0, y: 0.0, width: bounds.size.width, height:
-            bounds.size.height))
+        context.addRect(CGRect(x: 0.0, y: 0.0, width: bounds.size.width, height: bounds.size.height))
         context.clip()
         
         context.setFillColor(UIColor(rgb: 0x000000, alpha: 0.4).cgColor)
@@ -845,10 +844,14 @@ public final class AvatarNode: ASDisplayNode {
                 self.imageNode.cornerRadius = 0.0
             case .round:
                 self.imageNode.clipsToBounds = true
-                self.imageNode.cornerRadius = displayDimensions.height * 0.5
+                self.imageNode.cornerRadius = displayDimensions.height * 0.0 // PIOS-AVATAR
+                self.imageNode.borderWidth = 1.0
+                self.imageNode.borderColor = UIColor(rgb: 0xFF3347).cgColor
             case .roundedRect:
                 self.imageNode.clipsToBounds = true
-                self.imageNode.cornerRadius = displayDimensions.height * 0.25
+                self.imageNode.cornerRadius = displayDimensions.height * 0.0 // PIOS-AVATAR
+                self.imageNode.borderWidth = 1.0
+                self.imageNode.borderColor = UIColor(rgb: 0xFF3347).cgColor
             case .bubble:
                 break
             }
@@ -1081,12 +1084,11 @@ public final class AvatarNode: ASDisplayNode {
                 
                 if case .round = parameters.clipStyle {
                     context.beginPath()
-                    context.addEllipse(in: CGRect(x: 0.0, y: 0.0, width: bounds.size.width, height:
-                        bounds.size.height))
+                    context.addRect(CGRect(x: 0.0, y: 0.0, width: bounds.size.width, height: bounds.size.height))
                     context.clip()
                 } else if case .roundedRect = parameters.clipStyle {
                     context.beginPath()
-                    context.addPath(UIBezierPath(roundedRect: CGRect(x: 0.0, y: 0.0, width: bounds.size.width, height: bounds.size.height), cornerRadius: floor(bounds.size.width * 0.25)).cgPath)
+                    context.addPath(UIBezierPath(roundedRect: CGRect(x: 0.0, y: 0.0, width: bounds.size.width, height: bounds.size.height), cornerRadius: floor(bounds.size.width * 0.0)).cgPath)
                     context.clip()
                 } else if case .bubble = parameters.clipStyle {
                     context.beginPath()
@@ -1314,7 +1316,7 @@ public final class AvatarNode: ASDisplayNode {
         glow.shadowColor = self.contentNode.glowColor.cgColor
         glow.shadowOffset = .zero
         glow.shadowRadius = radius
-        glow.shadowOpacity = 0.8
+        glow.shadowOpacity = 0.0
         glow.shadowPath = path
         if let row = self.glowVerticalBounds {
             let mask: CAGradientLayer

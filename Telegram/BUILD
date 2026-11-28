@@ -661,7 +661,7 @@ plist_fragment(
     template =
     """
     <key>CFBundleDisplayName</key>
-    <string>BananaGram</string>
+    <string>KNOWETSKI.TG</string>
     """
 )
 
@@ -1648,7 +1648,7 @@ plist_fragment(
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleDisplayName</key>
-    <string>BananaGram</string>
+    <string>KNOWETSKI.TG</string>
     <key>CFBundleIdentifier</key>
     <string>{telegram_bundle_id}</string>
     <key>CFBundleName</key>
@@ -1737,6 +1737,7 @@ plist_fragment(
     </array>
     <key>UIAppFonts</key>
     <array>
+        <string>dos.ttf</string>
         <string>AremacFS-Regular.otf</string>
         <string>AremacFS-Semibold.otf</string>
     </array>
