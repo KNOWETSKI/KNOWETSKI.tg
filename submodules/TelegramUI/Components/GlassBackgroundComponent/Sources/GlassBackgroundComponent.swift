@@ -601,7 +601,7 @@ public class GlassBackgroundView: UIView {
     }
     
     public func update(size: CGSize, cornerRadius: CGFloat, isDark: Bool, tintColor: TintColor, isInteractive: Bool = false, isVisible: Bool = true, transition: ComponentTransition) {
-        let shape: Shape = .roundedRect(cornerRadius: cornerRadius)
+        let shape: Shape = .roundedRect(cornerRadius: min(cornerRadius, 2.0))
         self.update(size: size, shape: shape, isDark: isDark, tintColor: tintColor, isInteractive: isInteractive, isVisible: isVisible, transition: transition)
     }
 
@@ -1054,6 +1054,9 @@ private func legacyResizableImageMetrics(cornerRadii: GlassBackgroundView.Corner
 
 public extension GlassBackgroundView {
     static func generateLegacyShadowImage(cornerRadius: CGFloat, shadowInset: CGFloat = 32.0, shadowIntensity: CGFloat = 0.04, shadowBlur: CGFloat = 40.0) -> UIImage? {
+        if PiosStyle.flatGlass {
+            return nil
+        }
         let shadowInnerInset: CGFloat = 0.5
         let diameter = max(1.0, cornerRadius * 2.0)
         let size = CGSize(width: shadowInset * 2.0 + diameter, height: shadowInset * 2.0 + diameter)
@@ -1083,6 +1086,9 @@ public extension GlassBackgroundView {
     }
 
     static func generateLegacyShadowImage(cornerRadii: CornerRadii, shadowInset: CGFloat = 32.0, shadowIntensity: CGFloat = 0.04, shadowBlur: CGFloat = 40.0) -> UIImage? {
+        if PiosStyle.flatGlass {
+            return nil
+        }
         let shadowInnerInset: CGFloat = 0.5
         let metrics = legacyResizableImageMetrics(cornerRadii: cornerRadii, inset: shadowInset)
 
@@ -1108,6 +1114,16 @@ public extension GlassBackgroundView {
     }
     
     static func generateLegacyGlassImage(size: CGSize, inset: CGFloat, borderWidthFactor: CGFloat = 1.0, isDark: Bool, fillColor: UIColor) -> UIImage {
+        if PiosStyle.flatGlass {
+            var piosSize = size
+            if piosSize == .zero {
+                piosSize = CGSize(width: 2.0, height: 2.0)
+            }
+            return PiosStyle.flatGlassImage(
+                imageSize: CGSize(width: piosSize.width + inset * 2.0, height: piosSize.height + inset * 2.0),
+                innerRect: CGRect(x: inset, y: inset, width: piosSize.width, height: piosSize.height)
+            )
+        }
         var size = size
         if size == .zero {
             size = CGSize(width: 2.0, height: 2.0)
@@ -1301,6 +1317,10 @@ public extension GlassBackgroundView {
     }
     
     static func generateLegacyGlassImage(cornerRadii: CornerRadii, inset: CGFloat, borderWidthFactor: CGFloat = 1.0, isDark: Bool, fillColor: UIColor) -> UIImage {
+        if PiosStyle.flatGlass {
+            let piosMetrics = legacyResizableImageMetrics(cornerRadii: cornerRadii, inset: inset)
+            return PiosStyle.flatGlassImage(imageSize: piosMetrics.imageSize, innerRect: piosMetrics.innerRect)
+        }
         let metrics = legacyResizableImageMetrics(cornerRadii: cornerRadii, inset: inset)
         let size = metrics.imageSize
         let innerRect = metrics.innerRect
