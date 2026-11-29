@@ -653,7 +653,7 @@ public func makeDefaultDarkPresentationTheme(extendingThemeReference: Presentati
                 reactionActiveMediaPlaceholder: UIColor(rgb: 0x000000, alpha: 0.1)
             )
         ),
-        infoprimaryTextColor: UIColor(rgb: 0xB8F3FF),
+        infoPrimaryTextColor: UIColor(rgb: 0xB8F3FF),
         infoLinkTextColor: UIColor(rgb: 0xffffff),
         outgoingCheckColor: UIColor(rgb: 0xffffff),
         mediaDateAndStatusFillColor: UIColor(white: 0.0, alpha: 0.3),
