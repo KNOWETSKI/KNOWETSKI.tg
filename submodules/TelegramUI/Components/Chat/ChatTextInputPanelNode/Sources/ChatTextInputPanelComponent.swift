@@ -479,8 +479,7 @@ public final class ChatTextInputPanelComponent: Component {
                             limitsConfiguration: component.context.currentLimitsConfiguration.with({ $0 }),
                             fontSize: .regular,
                             bubbleCorners: PresentationChatBubbleCorners(
-                                mainRadius: 16.0,
-                                auxiliaryRadius: 8.0,
+                                mainRadius: 2.0, auxiliaryRadius: 2.0,
                                 mergeBubbleCorners: true
                             ),
                             accountPeerId: component.context.account.peerId,
@@ -792,8 +791,7 @@ public final class ChatTextInputPanelComponent: Component {
                 limitsConfiguration: component.context.currentLimitsConfiguration.with({ $0 }),
                 fontSize: .regular,
                 bubbleCorners: PresentationChatBubbleCorners(
-                    mainRadius: 16.0,
-                    auxiliaryRadius: 8.0,
+                    mainRadius: 2.0, auxiliaryRadius: 2.0,
                     mergeBubbleCorners: true
                 ),
                 accountPeerId: component.context.account.peerId,
