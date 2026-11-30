@@ -1782,7 +1782,7 @@ public class ItemListPeerItemNode: ItemListRevealOptionsItemNode, ItemListItemNo
                             }
                             strongSelf.avatarNode.imageNode.animateFirstTransition = item.animateFirstAvatarTransition
                             
-                            var clipStyle: AvatarNodeClipStyle = .round
+                            var clipStyle: AvatarNodeClipStyle = .roundedRect
                             if case let .channel(channel) = item.peer, channel.isForumOrMonoForum {
                                 clipStyle = .roundedRect
                             } else if case .community = item.peer {

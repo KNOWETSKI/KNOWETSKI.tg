@@ -21,7 +21,7 @@ public enum PiosStyle {
 
     public static func flatGlassImage(imageSize: CGSize, innerRect: CGRect) -> UIImage {
         let renderer = UIGraphicsImageRenderer(size: imageSize)
-        return renderer.image { context in
+        let image = renderer.image { context in
             let cgContext = context.cgContext
             cgContext.setFillColor(UIColor(white: 0.0, alpha: 0.82).cgColor)
             cgContext.fill(innerRect)
@@ -29,5 +29,7 @@ public enum PiosStyle {
             cgContext.setLineWidth(1.0)
             cgContext.stroke(innerRect.insetBy(dx: 0.5, dy: 0.5))
         }
+        // Растягивается по центральному пикселю: рамка по краям остаётся тонкой при любом размере панели.
+        return image.stretchableImage(withLeftCapWidth: Int(imageSize.width / 2.0), topCapHeight: Int(imageSize.height / 2.0))
     }
 }

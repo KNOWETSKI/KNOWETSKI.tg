@@ -611,6 +611,10 @@ public class GlassBackgroundView: UIView {
     }
 
     func update(size: CGSize, shape: Shape, isDark: Bool, tintColor: TintColor, isInteractive: Bool = false, isVisible: Bool = true, transition: ComponentTransition) {
+        var shape = shape
+        if PiosStyle.flatGlass, case let .roundedRect(cornerRadius) = shape {
+            shape = .roundedRect(cornerRadius: min(cornerRadius, 2.0))
+        }
         
         if let glassHighlightRecognizer = self.glassHighlightRecognizer {
             glassHighlightRecognizer.isEnabled = isInteractive

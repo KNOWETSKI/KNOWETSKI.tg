@@ -118,7 +118,7 @@ public final class AvatarComponent: Component {
                 cutoutRect = CGRect(origin: CGPoint(x: iconFrame.minX, y: size.height - iconFrame.maxY), size: iconFrame.size).insetBy(dx: -2.0 + UIScreenPixel, dy: -2.0 + UIScreenPixel)
             }
             
-            var clipStyle: AvatarNodeClipStyle = .round
+            var clipStyle: AvatarNodeClipStyle = .roundedRect
             if case .roundedRect = component.clipStyle {
                 clipStyle = .roundedRect
             }

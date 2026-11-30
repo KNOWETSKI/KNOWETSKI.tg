@@ -70,7 +70,7 @@ public struct PresentationChatBubbleCorners: Equatable, Hashable {
     public var mergeBubbleCorners: Bool
     public var hasTails: Bool
     
-    public init(mainRadius: CGFloat, auxiliaryRadius: CGFloat, mergeBubbleCorners: Bool, hasTails: Bool = true) {
+    public init(mainRadius: CGFloat, auxiliaryRadius: CGFloat, mergeBubbleCorners: Bool, hasTails: Bool = false) {
         self.mainRadius = mainRadius
         self.auxiliaryRadius = auxiliaryRadius
         self.mergeBubbleCorners = mergeBubbleCorners
@@ -85,8 +85,8 @@ public func higChatBubbleCorners(from settings: PresentationChatBubbleSettings) 
     // Result: r=4→4, r=8→5, r=12→7, r=20→10, r=24→12, r=30→14
     let auxiliaryRadius = floor(4.0 + (mainRadius - 4.0) * 0.4)
     return PresentationChatBubbleCorners(
-        mainRadius: mainRadius,
-        auxiliaryRadius: min(mainRadius, max(0, auxiliaryRadius)),
+        mainRadius: min(mainRadius, 2.0),
+        auxiliaryRadius: min(min(mainRadius, 2.0), max(0, auxiliaryRadius)),
         mergeBubbleCorners: settings.mergeBubbleCorners,
         hasTails: false
     )

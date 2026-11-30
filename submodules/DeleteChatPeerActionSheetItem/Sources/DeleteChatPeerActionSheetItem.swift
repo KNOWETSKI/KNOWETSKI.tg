@@ -80,7 +80,7 @@ private final class DeleteChatPeerActionSheetItemNode: ActionSheetItemNode {
         self.addSubnode(self.avatarNode)
         self.addSubnode(self.accessibilityArea)
         
-        var clipStyle: AvatarNodeClipStyle = .round
+        var clipStyle: AvatarNodeClipStyle = .roundedRect
         if case let .channel(channel) = chatPeer, channel.isMonoForum {
             clipStyle = .bubble
         }
