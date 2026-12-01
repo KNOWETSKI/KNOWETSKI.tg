@@ -1,0 +1,75 @@
+name: Auto build (retry until a Mac is free)
+
+on:
+  workflow_dispatch:
+  # Чтобы запускалось само каждый день, уберите решётки у двух строк ниже:
+  # schedule:
+  #   - cron: '0 3 * * *'
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: pios-autobuild
+  cancel-in-progress: false
+
+jobs:
+  retry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      BRANCH: old
+      WORKFLOW: build.yml
+    steps:
+      - name: Retry until the build gets a machine
+        run: |
+          for attempt in $(seq 1 20); do
+            echo "Попытка $attempt"
+            START=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+            gh workflow run "$WORKFLOW" --repo "$REPO" --ref "$BRANCH"
+
+            RUN_ID=""
+            for i in $(seq 1 20); do
+              sleep 15
+              RUN_ID=$(gh run list --repo "$REPO" --workflow "$WORKFLOW" --branch "$BRANCH" --event workflow_dispatch --limit 5 --json databaseId,createdAt --jq "[.[] | select(.createdAt >= \"$START\")] | .[0].databaseId // empty")
+              if [ -n "$RUN_ID" ]; then break; fi
+            done
+            if [ -z "$RUN_ID" ]; then
+              echo "Не нашёл новый запуск сборки, повторяю"
+              continue
+            fi
+
+            URL="$GITHUB_SERVER_URL/$REPO/actions/runs/$RUN_ID"
+            echo "Попытка $attempt: $URL"
+            echo "Попытка $attempt: $URL" >> "$GITHUB_STEP_SUMMARY"
+
+            while true; do
+              STATUS=$(gh run view "$RUN_ID" --repo "$REPO" --json status --jq .status)
+              if [ "$STATUS" = "completed" ]; then break; fi
+              sleep 60
+            done
+
+            CONCLUSION=$(gh run view "$RUN_ID" --repo "$REPO" --json conclusion --jq .conclusion)
+            echo "Итог: $CONCLUSION"
+            if [ "$CONCLUSION" = "success" ]; then
+              echo "СБОРКА ГОТОВА: $URL (файл в блоке Artifacts внизу страницы)" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            if [ "$CONCLUSION" = "cancelled" ]; then
+              echo "Сборку отменили вручную, останавливаюсь"
+              exit 1
+            fi
+
+            STARTED=$(gh run view "$RUN_ID" --repo "$REPO" --json jobs --jq '[.jobs[] | select((.steps | length) > 0)] | length')
+            if [ "$STARTED" != "0" ]; then
+              echo "Сборка запускалась и упала по другой причине (не из-за очереди). Смотрите лог: $URL"
+              echo "Сборка упала не из-за очереди: $URL" >> "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
+            echo "Свободной машины не было, пробую ещё раз"
+          done
+          echo "Все попытки исчерпаны, машины не нашлось. Запустите этот workflow ещё раз позже." >> "$GITHUB_STEP_SUMMARY"
+          exit 1
