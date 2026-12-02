@@ -91,6 +91,7 @@ public func chatMessageBubbleImageContentCorners(relativeContentPosition positio
                             } else {
                                 bubbleInsets = layoutConstants.image.bubbleInsets
                             }
+                            _ = bubbleInsets
                             
                             switch status {
                                 case .Incoming:
@@ -124,6 +125,7 @@ public func chatMessageBubbleImageContentCorners(relativeContentPosition positio
                         } else {
                             bubbleInsets = layoutConstants.image.bubbleInsets
                         }
+                        _ = bubbleInsets
                         
                         bottomLeftCorner = .Corner(normalRadius)
                     } else {
@@ -149,6 +151,7 @@ public func chatMessageBubbleImageContentCorners(relativeContentPosition positio
                         } else {
                             bubbleInsets = layoutConstants.image.bubbleInsets
                         }
+                        _ = bubbleInsets
                         bottomRightCorner = .Corner(normalRadius)
                     } else {
                         bottomRightCorner = .Corner(normalRadius)
