@@ -291,6 +291,8 @@ public final class SearchBarPlaceholderContentView: UIView {
         
         let outerAlpha = min(0.3, params.expansionProgress) / 0.3
         let cornerRadius = height * 0.0
+        self.plainBackgroundView.layer.borderWidth = 1.0 // PIOS-FRAME
+        self.plainBackgroundView.layer.borderColor = UIColor(red: 0.561, green: 0.890, blue: 0.961, alpha: 1.0).cgColor
         
         if self.plainBackgroundView.layer.cornerRadius != cornerRadius {
             if !transition.isAnimated {

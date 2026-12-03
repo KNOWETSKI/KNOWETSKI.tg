@@ -283,7 +283,7 @@ public final class TabBarComponent: Component {
 
                 public init(id: AnyHashable, title: String, icon: Icon, badge: String? = nil) {
                     self.id = id
-                    self.title = title
+                    self.title = "[" + title.uppercased() + "]"
                     self.icon = icon
                     self.badge = badge
                 }
