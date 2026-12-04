@@ -105,6 +105,8 @@ public final class ListSectionContentView: UIView {
         self.externalContentBackgroundView = DynamicCornerRadiusView()
         
         super.init(frame: CGRect())
+        self.externalContentBackgroundView.layer.borderWidth = 1.0 // PIOS-FRAME
+        self.externalContentBackgroundView.layer.borderColor = UIColor(red: 0.561, green: 0.890, blue: 0.961, alpha: 1.0).cgColor
         
         self.layer.addSublayer(self.contentSeparatorContainerLayer)
         self.layer.addSublayer(self.contentHighlightContainerLayer)
@@ -175,9 +177,9 @@ public final class ListSectionContentView: UIView {
         let cornerRadius: CGFloat
         switch configuration.style {
         case .glass:
-            cornerRadius = 26.0
+            cornerRadius = 0.0
         case .legacy:
-            cornerRadius = 11.0
+            cornerRadius = 0.0
         case .plain:
             cornerRadius = 0.0
         }

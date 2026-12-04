@@ -351,7 +351,7 @@ private final class ChatMessageDateContentNode: ASDisplayNode {
     }
     
     func updateBackgroundColor(color: UIColor, enableBlur: Bool) {
-        self.backgroundNode.updateColor(color: color, enableBlur: enableBlur, transition: .immediate)
+        self.backgroundNode.updateColor(color: color, enableBlur: (enableBlur && false), transition: .immediate)
     }
     
     func update(size: CGSize, leftInset: CGFloat, rightInset: CGFloat, transition: ContainedViewLayoutTransition) {
@@ -366,6 +366,8 @@ private final class ChatMessageDateContentNode: ASDisplayNode {
         transition.updateFrame(node: self.stickBackgroundNode, frame: CGRect(origin: CGPoint(), size: backgroundFrame.size))
         transition.updateFrame(node: self.backgroundNode, frame: backgroundFrame)
         self.backgroundNode.update(size: backgroundFrame.size, cornerRadius: 0.0, transition: transition)
+        self.backgroundNode.layer.borderWidth = 1.0 // PIOS-FRAME
+        self.backgroundNode.layer.borderColor = UIColor(red: 0.561, green: 0.890, blue: 0.961, alpha: 1.0).cgColor
         let labelFrame = CGRect(origin: CGPoint(x: backgroundFrame.origin.x + chatDateInset, y: backgroundFrame.origin.y + floorToScreenPixels((backgroundSize.height - labelSize.height) / 2.0)), size: labelSize)
         
         transition.updatePosition(node: self.labelNode, position: labelFrame.center)
@@ -543,7 +545,7 @@ private final class ChatMessagePeerContentNode: ASDisplayNode {
     }
     
     func updateBackgroundColor(color: UIColor, enableBlur: Bool) {
-        self.backgroundNode.updateColor(color: color, enableBlur: enableBlur, transition: .immediate)
+        self.backgroundNode.updateColor(color: color, enableBlur: (enableBlur && false), transition: .immediate)
     }
     
     func update(size: CGSize, leftInset: CGFloat, rightInset: CGFloat, transition: ContainedViewLayoutTransition) {
@@ -580,6 +582,8 @@ private final class ChatMessagePeerContentNode: ASDisplayNode {
         transition.updateFrame(node: self.stickBackgroundNode, frame: CGRect(origin: CGPoint(), size: backgroundFrame.size))
         transition.updateFrame(node: self.backgroundNode, frame: backgroundFrame)
         self.backgroundNode.update(size: backgroundFrame.size, cornerRadius: 0.0, transition: transition)
+        self.backgroundNode.layer.borderWidth = 1.0 // PIOS-FRAME
+        self.backgroundNode.layer.borderColor = UIColor(red: 0.561, green: 0.890, blue: 0.961, alpha: 1.0).cgColor
         let labelFrame = CGRect(origin: CGPoint(x: backgroundFrame.origin.x + avatarInset + avatarDiameter + avatarSpacing, y: backgroundFrame.origin.y + floorToScreenPixels((backgroundSize.height - labelSize.height) / 2.0)), size: labelSize)
         
         transition.updatePosition(node: self.labelNode, position: labelFrame.center)
